@@ -113,7 +113,7 @@ class ListWidget : AppWidgetProvider() {
             loyaltyCardCursor.close()
 
             // Calculate max bitmap size per card
-            val bitmapSizePerCard = calculateWidgetMemoryCapBytes(context) / loyaltyCards.size;
+            val bitmapSizePerCard = calculateWidgetMemoryCapBytes(context) / loyaltyCards.size.coerceAtLeast(1) // 白い熊: no cards must not divide by zero
 
             // Bind every card to cell in the grid
             val remoteCollectionItemsBuilder = RemoteViewsCompat.RemoteCollectionItems.Builder()
