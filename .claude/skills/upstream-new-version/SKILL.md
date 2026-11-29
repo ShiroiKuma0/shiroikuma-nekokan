@@ -113,8 +113,10 @@ upstream release tag, replay our `custom` customizations on top, and produce a f
   over merging, so the customization set stays easy to audit and replay.
 - Do **not** rename the `protect.card_locker` code namespace (only `APP_ID` differs) — renaming
   would make every rebase a mass-conflict.
-- Upstream owns `CHANGELOG.md` (it was compiled into the app via `copyRawResFiles` until Catima 2.45.0) — our fork
-  changelog lives in `CHANGELOG-shiroikuma.md` instead; never move fork notes into upstream's file.
+- `CHANGELOG.md` is unified: the fork's releases stand at the very top, above upstream's
+  `# Changelog` heading, and upstream's text below is never edited — so upstream's new entries,
+  added under that heading, merge without touching ours. If a rebase does conflict there, keep
+  both: our block first, then upstream's file as upstream has it.
 
 ---
 

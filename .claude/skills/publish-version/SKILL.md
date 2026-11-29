@@ -1,6 +1,6 @@
 ---
 name: publish-version
-description: Publish the latest built shiroikuma-nekokan APK as a GitHub release of the fork — create the version tag, attach the APK, update the fork README and the fork changelog (CHANGELOG-shiroikuma.md), ensure the GitHub default branch is `custom` so the repo page lands on our work, and write specific release notes. Use when the user says publish / release / cut a version / ship this build / make a GitHub release / publish the latest build.
+description: Publish the latest built shiroikuma-nekokan APK as a GitHub release of the fork — create the version tag, attach the APK, update the fork README and the fork changelog (the fork block at the top of CHANGELOG.md), ensure the GitHub default branch is `custom` so the repo page lands on our work, and write specific release notes. Use when the user says publish / release / cut a version / ship this build / make a GitHub release / publish the latest build.
 ---
 
 # Publish a nekokan version to GitHub
@@ -60,10 +60,13 @@ If `$APK` is empty, stop and tell the user there's no built APK to publish (run 
    “📥 Latest release: [`<VERSION>`](…/releases/latest)” line, licence note, upstream credit).
    On later publishes just update the version in that line.
 
-3. **Update `CHANGELOG-shiroikuma.md`** (the fork changelog — upstream owns `CHANGELOG.md`, which
-   is compiled into the app; never touch it for fork notes). Keep it **specific — list
-   everything**. Rename the `## <old> — current` heading to the released version and add a fresh
-   `## <new> — current` section above it summarising what changed **since the last tag**:
+3. **Update the fork block at the top of `CHANGELOG.md`.** The file is unified (白い熊,
+   2026-11-29): the fork's releases stand at the very top, above upstream's `# Changelog`
+   heading, and **upstream's text below is never edited, reordered or reformatted** — the diff
+   must be a pure insertion (`git diff CHANGELOG.md | grep -c '^-[^-]'` → `0`). Keep it
+   **specific — list everything**. Add a fresh `## 白い熊 猫管 <new> — <YYYY-MM-DD>` section above
+   the previous one, saying which Catima release it is built on and summarising what changed
+   **since the last tag**:
    ```bash
    git log --oneline <previous-tag>..HEAD     # the commits to fold into the new section
    ```
@@ -72,7 +75,7 @@ If `$APK` is empty, stop and tell the user there's no built APK to publish (run 
 
 4. **Commit the docs** on `custom` and push:
    ```bash
-   git add README.md CHANGELOG-shiroikuma.md
+   git add README.md CHANGELOG.md
    git commit -m "Release <VERSION>: README + changelog"
    git push origin custom
    ```
@@ -89,7 +92,7 @@ If `$APK` is empty, stop and tell the user there's no built APK to publish (run 
    git push origin "$TAG"
    NOTES="$HOME/tmp/nekokan_release_notes.md"
    # the current version's changelog section, heading line dropped (to the next "## " or EOF):
-   sed -n "/^## ${VERSION} —/,/^## [0-9]/p" CHANGELOG-shiroikuma.md | sed '/^## [0-9]/d' | tail -n +2 > "$NOTES"
+   sed -n "/^## 白い熊 猫管 ${VERSION} —/,/^## 白い熊 猫管 \|^# Changelog/p" CHANGELOG.md | tail -n +2 | sed '/^## 白い熊 猫管 \|^# Changelog/d' > "$NOTES"
    gh release create "$TAG" "$APK" -R "$REPO" \
      --target custom \
      --title "白い熊 猫管 $VERSION" \

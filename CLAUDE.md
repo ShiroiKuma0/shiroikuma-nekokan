@@ -25,7 +25,7 @@ installable side-by-side with upstream Catima.
   for 白い熊's explicit go-ahead**; then advance `main`, rebase `custom`, reset `BUILD_NUMBER`,
   build the new `+1`.
 - **`publish-version`** — publish the latest tested APK as a GitHub release of the fork: tag
-  `<version>` (no `v` prefix), attach the APK, refresh the fork README + `CHANGELOG-shiroikuma.md`,
+  `<version>` (no `v` prefix), attach the APK, refresh the fork README + the fork block at the top of `CHANGELOG.md`,
   keep the default branch on `custom`. Pin `gh` with `-R ShiroiKuma0/shiroikuma-nekokan` (the
   `upstream` remote otherwise wins).
 
@@ -63,8 +63,10 @@ installable side-by-side with upstream Catima.
 - **After every successful build, deliver the APK automatically via `/after-build`** — never ask
   how to transfer it, never pause.
 - **Commit subjects:** plain descriptive summary, no prefix.
-- Upstream owns `CHANGELOG.md` (it was compiled into the app via `copyRawResFiles` until Catima
-  2.45.0 dropped the embedded copy) — fork changelog notes go to `CHANGELOG-shiroikuma.md` only.
+- **`CHANGELOG.md` is unified** (白い熊, 2026-11-29; it was a separate `CHANGELOG-shiroikuma.md`
+  until then): the fork's releases stand at the very top, as `## 白い熊 猫管 <tag> — <date>`, above
+  upstream's `# Changelog` heading; upstream's text below it is never edited, so a rebase merges
+  the file cleanly. The app no longer embeds the file (Catima 2.45.0 dropped the copy).
 
 ## Repo layout (upstream Catima)
 
@@ -143,7 +145,7 @@ background role's luminance. The fork's strings live in `values/sk_strings.xml` 
 `values-ja/sk_strings.xml` (178 keys then, all translated — keep the key sets equal).
 
 Previously **released `2.45.1+001`** (2026-10-02; tag `2.45.1+001`, APK attached, default branch `custom`;
-`README.md` + `CHANGELOG-shiroikuma.md` track it). Previously `2.45.0+004` (2026-09-05),
+`README.md` + the fork changelog track it). Previously `2.45.0+004` (2026-09-05),
 `2.45.0+003` (2026-09-04) and `2.45.0+001` (2026-08-14). Based on upstream **Catima `v2.45.1`**
 (versionCode **1004**, so our line is `10040000 + N`): list-widget refresh on card open, pkpass/PDF
 import from network locations moved off the main thread (`MainActivity`, `ScanActivity`,
