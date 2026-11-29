@@ -4,7 +4,54 @@ Everything built on top of stock [Catima](https://github.com/CatimaLoyalty/Andro
 `CHANGELOG.md` (it was compiled into the app until Catima 2.45.0 dropped the embedded copy); fork
 notes live here.
 
-## 2.46.0+002 — current
+## 2.46.1+002 — current
+
+**Rebased onto upstream Catima `v2.46.1`** (versionCode 1010), with **“App language” as the first
+section of the UI page** and the rest of what the black-yellow theme has gained since `2.46.0+002`.
+`+001` was a test build only and is not a release.
+
+### From upstream Catima 2.46.1
+- **The list widget no longer crashes on Android 17**: each card thumbnail is scaled down to fit
+  the memory a widget may use there.
+- **The widget shows at most 26 cards**; with more, a “View more” tile opens the main list.
+- A tap on a widget card goes through the app's own receiver before the card opens.
+- Weblate translation updates come along; upstream's 122 unit tests pass against the fork's
+  sources.
+
+### Fixed on top of upstream
+- **An empty card list no longer divides by zero in the widget.** Upstream 2.46.1 divides the
+  widget's memory share by the number of cards before checking that there are any; the fork
+  guards the division, so a widget with no cards shows its empty view as before.
+
+### App language
+- **“App language” is the first section and the first chip of the UI page**, with a globe in the
+  light blue of the “words” sections. It also takes first place in a section order stored before
+  it existed; *Reset section order* brings it back to the top.
+- **Its row, “Language: …”, opens a picker of its own**: 日本語 and English as two pills that never
+  scroll, and under them one framed box that scrolls by itself — “System default” first, then the
+  other languages by their own name. Every row shows a bundled flag, the language in its own
+  words, its country and its tag; the current one is marked and drawn as a thick pill. Choosing
+  applies at once, for this app only.
+- **The list is short on purpose**: Japanese, English, and the 37 languages translated to four
+  fifths or more of upstream's strings, one row per language — 39 instead of 50. Regional
+  variants (`es-AR`, `pt-BR`) and fragments are no longer offered; Portuguese is Portugal's.
+  Upstream's own dropdown in Settings and the system's per-app language screen show the same
+  list. A language chosen earlier that left the list stays in force until another is picked.
+- **One stored value**: the picker writes upstream's own language preference, so the choice
+  travels in the App settings category of the export.
+- **The choice survives an update**: it is put back in force at every start, because some systems
+  drop the per-app language when an app is updated from a file. On Android 7 to 12 the widget and
+  toasts follow the chosen language too.
+
+### Look
+- **Long-press hints on toolbar icons are in the theme**: a framed panel in the toast colours
+  instead of the system's light box (Android 11 and later). The ⋮ of the main screen keeps its
+  long press to the UI page.
+- **Row icons sit on the first line of their label**, so an icon no longer drifts to the middle
+  of a label that wraps.
+- Four new strings, all with their Japanese; the fork's strings are 182 keys in both languages.
+
+## 2.46.0+002
 
 **Rebased onto upstream Catima `v2.46.0`** (versionCode 1008), and **the black-yellow theme applied
 fully**: every surface of the app follows it, and every colour is a settable role.

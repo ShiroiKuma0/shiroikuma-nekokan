@@ -10,7 +10,7 @@ A fork of [Catima](https://github.com/CatimaLoyalty/Android) with **major additi
 
 Installs **side-by-side** with Catima (app id `shiroikuma.nekokan`).
 
-**📥 Latest release: [`2.46.0+002`](https://github.com/ShiroiKuma0/shiroikuma-nekokan/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-nekokan/releases)
+**📥 Latest release: [`2.46.1+002`](https://github.com/ShiroiKuma0/shiroikuma-nekokan/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-nekokan/releases)
 
 </div>
 
@@ -52,6 +52,9 @@ Import any `ttf`/`otf` and assign it per role — primary text, secondary text, 
 
 ## 🖤💛 Black-yellow everywhere
 The whole app is in the house look, on every screen — upstream's included. **Buttons are outlined pills**, never filled: a thick bold frame for the main action of a block, a thin one for the rest, red for anything that deletes. **Switches are outlined** with a solid dot. **Menus are full-width pill rows**, each with an icon coloured by what the row does — open, write, group, share, view, block, delete. Dialogs, lists, the settings screen (an icon on every row), the add button, tabs, toasts and the Compose screens all follow. Card frames have colour, **thickness and corner-roundness sliders that go all the way to 0**, with a live preview box. Upstream's Theme list and OLED switch are gone — the UI page replaces them.
+
+## 🌐 App language, first on the page
+The first section of the UI page sets the app's language without leaving the app: 日本語 and English pinned on top, then a short, scrolling list of the languages the app is really translated into — each with its flag, its own name, its country and its tag. Fragments and regional duplicates are left out, so the list is 39 entries instead of 50, and the system's own per-app language screen shows the same ones. The choice applies at once and survives an update.
 
 ## 🇯🇵 Japanese throughout
 Every string the fork adds — the whole UI page, the export/import panel, the automation rows, the dialogs — has a proper Japanese translation, so nothing English sits between Japanese lines.
