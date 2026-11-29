@@ -69,6 +69,7 @@ enum class SkSection(
     val icon: Int,
     val color: SkSectionColor,
 ) {
+    LANGUAGE("language", R.string.sk_section_language, R.drawable.sk_ic_globe, SkSectionColor.WORDS),
     EXIMPORT("eximport", R.string.sk_section_eximport, R.drawable.ic_import_export_white_24dp, SkSectionColor.REACH),
     FOUNDATION("foundation", R.string.sk_section_foundation, R.drawable.sk_ic_palette, SkSectionColor.BASE),
     TEXT("text", R.string.sk_section_text, R.drawable.sk_ic_text, SkSectionColor.WORDS),
@@ -390,8 +391,10 @@ object SkTheme {
     fun sectionOrder(context: Context): List<SkSection> {
         val stored = (prefs(context).getString(SECTION_ORDER_KEY, "") ?: "")
             .split(',').mapNotNull { SkSection.byKey(it) }.distinct()
-        // A section added since the order was stored takes its default place at the end.
-        return stored + SkSection.entries.filter { it !in stored }
+        // "App language" is first also in an order stored before it existed — nothing dragged
+        // it anywhere yet; any other section added since takes its default place at the end.
+        val first = listOf(SkSection.LANGUAGE).filter { it !in stored }
+        return first + stored + SkSection.entries.filter { it !in stored && it !in first }
     }
 
     fun setSectionOrder(context: Context, order: List<SkSection>) {

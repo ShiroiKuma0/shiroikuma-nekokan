@@ -180,4 +180,9 @@
     <string name="sk_reset_all_colors_desc">このページのすべての色を既定に戻します。フォント、大きさ、枠線は変わりません。</string>
     <string name="sk_reset_all_colors_confirm">すべての色を既定に戻しますか？</string>
     <string name="sk_colors_reset">すべての色をリセットしました</string>
+    <!-- App language: the first section of the UI page -->
+    <string name="sk_section_language">アプリの言語</string>
+    <string name="sk_language_row">言語: %s</string>
+    <string name="sk_language_desc">選ぶとすぐに切り替わります。このアプリだけに適用されます。</string>
+    <string name="sk_language_system">システムの既定</string>
 </resources>

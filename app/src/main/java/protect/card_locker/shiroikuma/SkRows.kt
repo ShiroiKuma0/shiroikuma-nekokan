@@ -9,6 +9,7 @@ import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.DrawableWrapper
 import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.DragEvent
@@ -37,9 +38,9 @@ object SkRows {
             val density = label.resources.displayMetrics.density
             val size = maxOf(18 * density, label.textSize * 1.25f).toInt()
             val start = if (icon != 0) {
-                AppCompatResources.getDrawable(label.context, icon)?.mutate()?.apply {
-                    setTint(color)
-                    setBounds(0, 0, size, size)
+                AppCompatResources.getDrawable(label.context, icon)?.mutate()?.let {
+                    it.setTint(color)
+                    SkFirstLineIcon(it, label).apply { setBounds(0, 0, size, size) }
                 }
             } else {
                 null
@@ -73,6 +74,27 @@ object SkRows {
 
     fun spToPx(context: Context, sp: Float): Float =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.resources.displayMetrics)
+}
+
+/**
+ * The icon of a label, centred on the label's first line rather than on the whole text view: a
+ * label that wraps is tall, and an icon centred on all of it drifts away from its first words.
+ */
+class SkFirstLineIcon(icon: Drawable, private val label: TextView) : DrawableWrapper(icon) {
+    override fun draw(canvas: Canvas) {
+        val layout = label.layout
+        if (layout == null || layout.lineCount < 2) {
+            super.draw(canvas)
+            return
+        }
+        // A start drawable is centred in the space between the paddings.
+        val space = label.height - label.compoundPaddingTop - label.compoundPaddingBottom
+        val shift = (layout.getLineBottom(0) - layout.getLineTop(0) - space) / 2f
+        canvas.save()
+        canvas.translate(0f, shift)
+        super.draw(canvas)
+        canvas.restore()
+    }
 }
 
 /**

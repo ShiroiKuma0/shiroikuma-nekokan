@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat;
 
 import protect.card_locker.preferences.Settings;
 import protect.card_locker.shiroikuma.SkAppContext;
+import protect.card_locker.shiroikuma.SkLanguage;
 import protect.card_locker.shiroikuma.SkPalette;
 import protect.card_locker.shiroikuma.SkToast;
 import protect.card_locker.wearos.BluetoothStateReceiver;
@@ -29,6 +30,9 @@ public class LoyaltyCardLockerApplication extends Application {
         SkAppContext.set(this);
         SkPalette.apply(this);
         SkToast.watch(this);
+        // shiroikuma-nekokan fork: the chosen language, put back in force where the system
+        // lost it (see shiroikuma/SkLanguage.kt).
+        SkLanguage.reassert(this);
 
         // Set theme
         Settings settings = new Settings(this);

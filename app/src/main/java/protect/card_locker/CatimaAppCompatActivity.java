@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import protect.card_locker.shiroikuma.SkPalette;
 import protect.card_locker.shiroikuma.SkSlot;
 import protect.card_locker.shiroikuma.SkStyler;
+import protect.card_locker.shiroikuma.SkTooltips;
 import protect.card_locker.shiroikuma.SkTheme;
 
 public class CatimaAppCompatActivity extends AppCompatActivity {
@@ -62,6 +63,8 @@ public class CatimaAppCompatActivity extends AppCompatActivity {
         Utils.postPatchColors(this);
         // shiroikuma-nekokan fork: apply the 白い熊 猫管 UI colors/fonts to the view tree.
         SkStyler.INSTANCE.apply(this);
+        // shiroikuma-nekokan fork: long-press hints in the toast roles, not the platform's.
+        SkTooltips.watch(this);
     }
 
     @Override

@@ -4,4 +4,5 @@
     <item name="sk_pill_main" type="id" />
     <item name="sk_dialog_framed" type="id" />
     <item name="sk_row_icon" type="id" />
+    <item name="sk_tooltip_text" type="id" />
 </resources>

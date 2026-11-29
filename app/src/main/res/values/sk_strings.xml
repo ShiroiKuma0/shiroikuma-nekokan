@@ -202,4 +202,9 @@
     <string name="sk_reset_all_colors_desc">Puts every colour on this page back to its default. Fonts, sizes and borders stay.</string>
     <string name="sk_reset_all_colors_confirm">Put every colour back to its default?</string>
     <string name="sk_colors_reset">All colours reset</string>
+    <!-- App language: the first section of the UI page -->
+    <string name="sk_section_language">App language</string>
+    <string name="sk_language_row">Language: %s</string>
+    <string name="sk_language_desc">Applies at once, for this app only.</string>
+    <string name="sk_language_system">System default</string>
 </resources>

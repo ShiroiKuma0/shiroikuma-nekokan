@@ -199,6 +199,8 @@ class SettingsActivity : CatimaAppCompatActivity() {
             val localePreference =
                 findPreference<ListPreference>(getString(R.string.settings_key_locale))!!
             localePreference.let {
+                // shiroikuma-nekokan fork: the short list of the App language picker.
+                it.entryValues = protect.card_locker.shiroikuma.SkLanguage.offeredValues(requireContext())
                 val entryValues = it.entryValues
                 val entries = entryValues.map { entry ->
                     if (entry.isEmpty()) {

@@ -235,6 +235,7 @@ class SkUiActivity : CatimaAppCompatActivity() {
 
     private fun addSectionRows(section: SkSection) {
         when (section) {
+            SkSection.LANGUAGE -> addLanguageRows()
             SkSection.EXIMPORT -> addEximportRows()
             SkSection.MAINTENANCE -> addMaintenanceRows()
             else -> addRoleRows(section)
@@ -298,6 +299,7 @@ class SkUiActivity : CatimaAppCompatActivity() {
         indentDp: Int = ROW_INDENT_DP,
         status: CharSequence? = null,
         statusWarns: Boolean = false,
+        title: CharSequence? = null,
         onClick: () -> Unit,
     ) {
         val block = LinearLayout(this).apply {
@@ -305,7 +307,7 @@ class SkUiActivity : CatimaAppCompatActivity() {
             setPadding(dp(indentDp), dp(3), dp(16), dp(3))
         }
         val pill = TextView(this).apply {
-            setText(titleRes)
+            if (title != null) text = title else setText(titleRes)
             textSize = 16f
             isClickable = true
             isFocusable = true
@@ -351,6 +353,17 @@ class SkUiActivity : CatimaAppCompatActivity() {
         row.foreground = SkLeftRule(
             (indentDp - 10) * density, 2 * density, 3 * density, color(SkSlot.NOTE),
         )
+    }
+
+    // ------------------------------------------------------------------ app language
+
+    /** One row, "Language: ‹current›": the picker applies the choice at once. */
+    private fun addLanguageRows() {
+        addActionRow(
+            R.string.sk_language_row, R.string.sk_language_desc, R.drawable.sk_ic_globe,
+            SkIconRole.VIEW, main = true, opens = true,
+            title = getString(R.string.sk_language_row, SkLanguage.currentName(this)),
+        ) { SkLanguage.showPicker(this) }
     }
 
     // ------------------------------------------------------------------ export / import
