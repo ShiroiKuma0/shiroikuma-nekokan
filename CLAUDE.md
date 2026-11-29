@@ -8,7 +8,7 @@ installable side-by-side with upstream Catima.
 
 - `origin` = `git@github.com:ShiroiKuma0/shiroikuma-nekokan.git` (ssh) — our fork.
 - `upstream` = `https://github.com/CatimaLoyalty/Android.git` (https).
-- **`main`** tracks the latest upstream **release tag** (current base `v2.46.0`).
+- **`main`** tracks the latest upstream **release tag** (current base `v2.46.1`).
 - **`custom`** carries all our work, rebased onto `main` on each new upstream release. **All
   development happens on `custom`.**
 - **Do not rename the `protect.card_locker` code namespace** — only the installed `APP_ID` differs
@@ -93,7 +93,30 @@ installable side-by-side with upstream Catima.
 
 ## Current status
 
-**Released `2.46.0+002`** (2026-11-24; tag `2.46.0+002`, APK attached). Based on upstream **Catima
+**Released `2.46.1+002`** (2026-11-29; tag `2.46.1+002`, APK attached). Based on upstream **Catima
+`v2.46.1`** (versionCode **1010**, so our line is `10100000 + N`; 122 unit tests green). `+001` was
+a test build only and is not a release. Upstream 2.46.1 changed only the list widget (thumbnails
+scaled to Android 17's widget memory cap, at most 26 cards plus a “View more” tile, taps routed
+through a broadcast to `ListWidget`); the fork guards upstream's division by the card count in
+`ListWidget.kt` (`coerceAtLeast(1)`) — **keep that line through a rebase until upstream fixes it**.
+The rebase conflicted in `app/build.gradle.kts` (version lines) and `values-lv/strings.xml`.
+
+`+002` closes what the black-yellow skill gained since `2.46.0+002`: **“App language” is the first
+section of the UI page** (`SkSection.LANGUAGE`, first also in a stored order that does not name it);
+`shiroikuma/SkLanguage.kt` holds the picker (the dialog of 2026-11-27, flags
+`drawable-nodpi/sk_flag_*.png` rendered by `tools/sk_flags.py` and looked up by name — add a keep
+rule if resource shrinking is ever switched on), writes **upstream's own language preference**
+(`settings_key_locale`, upstream's `el-rGR` format; no second stored value), filters upstream's
+dropdown in Settings (`offeredValues`, one hook line in `SettingsActivity.setupLocalePreference`)
+and re-asserts the choice in `LoyaltyCardLockerApplication.onCreate`. **`res/xml/locales_config.xml`
+is upstream's file, cut down to the fork's short list of 39** (four fifths or more of upstream's
+strings, one row per language) — an upstream sync that touches it conflicts there; keep the short
+list and re-measure. `shiroikuma/SkTooltips.kt` replaces the platform's long-press tooltip from
+Android 11 on (watched from `CatimaAppCompatActivity.onPostCreate`), and `SkFirstLineIcon` in
+`SkRows.kt` centres row icons on the label's first line. The fork's strings are 182 keys in both
+languages. **Not yet checked on the device** as of the publish.
+
+Previously **released `2.46.0+002`** (2026-11-24; tag `2.46.0+002`, APK attached). Based on upstream **Catima
 `v2.46.0`** (versionCode **1008**, so our line is `10080000 + N`; `compileSdk`/`targetSdk` 37; 122
 unit tests green). `+001` was a test build only and is not a release. The 2.46.0 rebase conflicted
 in `app/build.gradle.kts`, locale `strings.xml`, `LoyaltyCardLockerApplication.java` and
@@ -101,7 +124,7 @@ in `app/build.gradle.kts`, locale `strings.xml`, `LoyaltyCardLockerApplication.j
 locales were rebranded — **never let a search-and-replace touch a resource `name=`** (it broke
 `importCatimaMessage` in `values-sv` once).
 
-This release **applies the black-yellow theme fully, the MIXED way** (白い熊, 2026-11-23): upstream's
+That release **applied the black-yellow theme fully, the MIXED way** (白い熊, 2026-11-23): upstream's
 layouts are untouched; the `SkBlackYellow` overlay holds no colour and points every colour
 attribute at `@color/sk_role_…` (`values/sk_roles.xml`, default `values/` only), over which
 `SkPalette` lays the stored colours with a `ResourcesLoader` (Android 11+) built by
@@ -117,8 +140,7 @@ switched over after a rebase); the three platform-read shapes are `@Keep` drawab
 `drawable-v24/`. `SkUiActivity` is the folding page with the chip index. Upstream's Theme list and
 OLED switch are removed from `preferences.xml`, and `Settings.getTheme()` answers from the
 background role's luminance. The fork's strings live in `values/sk_strings.xml` and
-`values-ja/sk_strings.xml` (178 keys, all translated — keep the key sets equal). **Not yet checked
-on the device** as of the publish.
+`values-ja/sk_strings.xml` (178 keys then, all translated — keep the key sets equal).
 
 Previously **released `2.45.1+001`** (2026-10-02; tag `2.45.1+001`, APK attached, default branch `custom`;
 `README.md` + `CHANGELOG-shiroikuma.md` track it). Previously `2.45.0+004` (2026-09-05),
